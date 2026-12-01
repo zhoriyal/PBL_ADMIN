@@ -60,7 +60,10 @@ export function useUserAuth() {
     }
 
     if (currentUser) {
-      setUser(currentUser);
+      const initialUser = currentUser;
+      queueMicrotask(() => {
+        setUser(initialUser);
+      });
     }
 
     if (token) {
@@ -72,9 +75,9 @@ export function useUserAuth() {
           username: "admin",
           role: "ADMIN",
         };
-        setUser(mockUser);
         setStoredUser(mockUser);
         queueMicrotask(() => {
+          setUser(mockUser);
           setLoading(false);
         });
         return;

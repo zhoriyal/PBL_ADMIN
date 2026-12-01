@@ -63,6 +63,7 @@ export default function Topbar({
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifItems, setNotifItems] = useState<NotifikasiItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [nowMs, setNowMs] = useState<number | null>(null);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
   const notifRef = useRef<HTMLDivElement>(null);
@@ -78,6 +79,7 @@ export default function Topbar({
       if (res.success && Array.isArray(res.data)) {
         setNotifItems(res.data);
         setUnreadCount(Number(res.unread) || res.data.filter((n) => !n.is_read).length);
+        setNowMs(Date.now());
       }
     } catch {}
   }, []);
@@ -124,7 +126,10 @@ export default function Topbar({
   const formatTime = (value: string) => {
     const date = new Date(value.includes("T") ? value : `${value.replace(" ", "T")}Z`);
     if (Number.isNaN(date.getTime())) return value;
-    const diffMin = Math.floor((Date.now() - date.getTime()) / 60000);
+    if (nowMs === null) {
+      return date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    }
+    const diffMin = Math.floor((nowMs - date.getTime()) / 60000);
     if (diffMin < 1) return "Baru saja";
     if (diffMin < 60) return `${diffMin} menit lalu`;
     if (diffMin < 1440) return `${Math.floor(diffMin / 60)} jam lalu`;

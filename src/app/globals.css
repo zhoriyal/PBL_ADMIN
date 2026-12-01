@@ -18,9 +18,11 @@
   box-sizing: border-box;
 }
 
+input::-ms-reveal,
+input::-ms-clear,
 input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
-  display: none;
+  display: none !important;
 }
 
 body {

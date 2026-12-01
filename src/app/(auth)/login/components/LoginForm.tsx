@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { ApiNetworkError, authApi, OFFLINE_MOCK_TOKEN, setAuthToken } from "@/lib/api";
 import { validateEmail, validatePassword } from "@/lib/validation/auth";
 import { setStoredUser } from "@/lib/user-auth";
@@ -39,7 +38,6 @@ const getStrictPasswordError = (rawPassword: string): string => {
 };
 
 export default function LoginForm() {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [email, setEmail] = useState("");
