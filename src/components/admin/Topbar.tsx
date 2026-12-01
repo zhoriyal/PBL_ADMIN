@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
   CheckCheck,
@@ -57,6 +57,7 @@ export default function Topbar({
   sidebarOpen,
 }: TopbarProps) {
   const pathname = usePathname();
+  const router = useRouter();
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -99,14 +100,24 @@ export default function Topbar({
     } catch {}
   };
 
-  const handleOpenItem = async (item: NotifikasiItem) => {
+  const handleOpenItem = async (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    item: NotifikasiItem,
+    targetHref: string,
+  ) => {
+    event.preventDefault();
     setNotifOpen(false);
     if (!item.is_read) {
       setNotifItems((items) => items.map((n) => (n.id === item.id ? { ...n, is_read: true } : n)));
       setUnreadCount((c) => Math.max(0, c - 1));
       try {
         await notifikasiApi.markRead(item.id);
-      } catch {}
+      } catch {
+        void loadNotifs();
+      }
+    }
+    if (targetHref && targetHref !== pathname) {
+      router.push(targetHref);
     }
   };
 
@@ -212,11 +223,12 @@ export default function Topbar({
                 {notifItems.length > 0 ? (
                   notifItems.map((n) => {
                     const isBooking = n.type === "BOOKING";
+                    const targetHref = n.link || (isBooking ? "/tiket" : "/ulasan");
                     return (
                       <Link
                         key={n.id}
-                        href={n.link || (isBooking ? "/tiket" : "/ulasan")}
-                        onClick={() => void handleOpenItem(n)}
+                        href={targetHref}
+                        onClick={(e) => void handleOpenItem(e, n, targetHref)}
                         className={`flex gap-2.5 rounded-lg px-2 py-2.5 text-xs transition hover:bg-[#FAF8F5] ${n.is_read ? "" : "bg-amber-50/60"}`}
                       >
                         <span

@@ -347,7 +347,7 @@ export default function KatalogKoleksiPage() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-6 pt-5 sm:pt-6">
       {/* ERROR BANNER */}
       {error && (
         <div className="flex justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

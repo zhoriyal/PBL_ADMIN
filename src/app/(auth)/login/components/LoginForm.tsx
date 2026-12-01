@@ -47,6 +47,7 @@ export default function LoginForm() {
   const [fieldErrors, setFieldErrors] = useState({ email: "", password: "" });
   const [loginError, setLoginError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [forgotOpen, setForgotOpen] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -236,12 +237,13 @@ export default function LoginForm() {
                 <label htmlFor="password" className="text-xs font-semibold text-[#1A1A1A]">
                   Kata Sandi
                 </label>
-                <a
-                  href="#forgot"
-                  className="text-[11px] font-semibold text-emerald-900 transition hover:text-emerald-700 hover:underline"
+                <button
+                  type="button"
+                  onClick={() => setForgotOpen(true)}
+                  className="cursor-pointer text-[11px] font-semibold text-emerald-900 transition hover:text-emerald-700 hover:underline"
                 >
                   Lupa sandi?
-                </a>
+                </button>
               </div>
               <div className="relative">
                 <input
@@ -368,6 +370,63 @@ export default function LoginForm() {
           </div>
         </div>
       </div>
+
+      {/* Modal Lupa Sandi */}
+      {forgotOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="forgot-password-title"
+          onClick={() => setForgotOpen(false)}
+        >
+          <div
+            className="w-full max-w-md overflow-hidden rounded-2xl border border-[#D8D0C0] bg-[#F7F3EA] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between bg-[#2C4A2C] px-5 py-4 text-white">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-[#CBB26A]">
+                  Bantuan Akses Pengelola
+                </p>
+                <h2 id="forgot-password-title" className="text-base font-bold">
+                  Lupa Kata Sandi Admin?
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setForgotOpen(false)}
+                aria-label="Tutup popup lupa sandi"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white/80 transition hover:bg-white/20 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="space-y-4 px-5 py-5 text-sm text-[#1A1A1A]">
+              <p className="leading-relaxed text-[#4B5563]">
+                Demi keamanan sistem internal <span className="font-semibold text-[#2C4A2C]">Museum Brawijaya Malang</span>,
+                pengaturan ulang kata sandi akun admin tidak dilakukan secara mandiri.
+              </p>
+              <div className="rounded-xl border border-[#CBB26A]/50 bg-[#FFFDF8] p-3.5 text-xs leading-relaxed text-[#374151]">
+                <p className="font-bold text-[#2C4A2C] mb-1">Langkah Pemulihan Akun:</p>
+                <p>
+                  Silakan hubungi <span className="font-semibold text-[#1A1A1A]">Superadmin</span> Museum Brawijaya
+                  dengan menyertakan nama lengkap dan alamat email akun Anda agar kata sandi dapat direset.
+                </p>
+              </div>
+              <div className="flex justify-end pt-1">
+                <button
+                  type="button"
+                  onClick={() => setForgotOpen(false)}
+                  className="cursor-pointer rounded-lg bg-[#2C4A2C] px-5 py-2 text-xs font-bold tracking-wide text-white shadow-sm transition hover:bg-[#1E3A1E]"
+                >
+                  Mengerti
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
